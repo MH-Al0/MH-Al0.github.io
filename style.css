@@ -1,4 +1,4 @@
-/* Tokens. The only place design values are defined. See docs/design-spec.md. */
+/* Tokens */
 :root {
     color-scheme: light dark;
 
@@ -10,7 +10,6 @@
     --color-edge: light-dark(#7B8794, #66727F);
     --color-focus: var(--color-accent);
 
-    /* IBM Plex Sans goes first here if the font file is added (spec section 1). */
     --font: system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --space-1: 0.25rem;
