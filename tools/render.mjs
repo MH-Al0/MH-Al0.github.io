@@ -118,10 +118,13 @@ function Render123(Lang123) {
             'Java, Paper, YAML',
             Text123('Le plugin réagit aux événements du serveur. Un fichier YAML permet de modifier les récompenses sans recompiler le plugin.', 'The plugin responds to server events. A YAML file lets the server operator change rewards without recompiling the plugin.'),
             Link123(Source123, Profile123 + '/WardenHeart')),
-        Entry123('challenge', Text123('Défi communautaire', 'Community challenge'),
-            Text123('Une expérience de cryptographie qui a remis en cause mon hypothèse de départ.', 'A cryptography challenge that overturned my initial assumption.'),
+        Entry123('challenge', Text123('Bruteforcer en XOR', 'XOR Brute-Forcer'),
+            Text123('Un programme écrit pour un défi de cryptographie organisé par la communauté.', 'A program I wrote for a community cryptography challenge.'),
             'Python',
-            Text123('Je pensais que le message du défi utilisait XOR. Cette piste s’est révélée fausse. J’en ai retenu qu’il vaut mieux vérifier ses hypothèses avant de passer du temps à optimiser un programme.', 'I thought the challenge message used XOR. That turned out to be wrong. It taught me to check my assumptions before spending time optimizing a program.')),
+            Text123(
+                'Les organisateurs nous avaient donné un message chiffré. Je voulais retrouver le texte d’origine et la clé. J’ai misé sur XOR, écrit mon programme en Python et passé du temps à le rendre plus rapide. J’ai fini par apprendre que le message n’avait pas été chiffré avec XOR. Avec le recul, j’aurais dû vérifier mon hypothèse avant d’optimiser le code.',
+                'The organizers gave us an encrypted message. I wanted to recover the original text and the key. My first guess was XOR, so I wrote a Python program and spent time making it faster. It turned out the message hadn’t been encrypted with XOR. Looking back, I should have checked my assumption before optimizing the code.'
+            )),
         Entry123('server', Text123('Serveur maison', 'Home server'),
             Text123('Une seconde vie pour un ordinateur de 2011.', 'A second life for a computer from 2011.'),
             'Arch Linux',
