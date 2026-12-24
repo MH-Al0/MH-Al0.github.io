@@ -176,7 +176,7 @@ function Render123(Lang123) {
         <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
-        <a href="${Text123('/en/', '/')}" lang="${Text123('en', 'fr')}" hreflang="${Text123('en', 'fr')}" aria-label="${Text123('English', 'Français')}">${Text123('EN', 'FR')}</a>
+        <a href="${Text123('/en/', '/')}" lang="${Text123('en', 'fr')}" hreflang="${Text123('en', 'fr')}" aria-label="${Text123('EN — English', 'FR — Français')}">${Text123('EN', 'FR')}</a>
         <label class="theme" hidden>
             <select id="theme" aria-label="${Text123('Thème', 'Theme')}">
                 <option value="dark">${Text123('Sombre', 'Dark')}</option>

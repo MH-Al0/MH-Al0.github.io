@@ -12,6 +12,18 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: DisplayFallback;
+    src: local("Georgia"), local("Times New Roman");
+    size-adjust: 84%;
+}
+
+@font-face {
+    font-family: BodyFallback;
+    src: local("Arial"), local("Roboto");
+    size-adjust: 92%;
+}
+
 @layer base, controls, layout, compact, preferences;
 
 @layer base {
@@ -28,7 +40,7 @@
         --active: #252627;
         --gutter: 6.25vw;
         --measure: 94.5rem;
-        --display: Fraunces, Georgia, serif;
+        --display: Fraunces, DisplayFallback, serif;
         --space: 1.5rem;
         --block: clamp(3rem, 6vw, 6rem);
         --focus: 2px solid var(--ink);
@@ -55,7 +67,7 @@
     body {
         background: var(--bg);
         color: var(--ink);
-        font: 400 1.125rem/1.45 Source, system-ui, sans-serif;
+        font: 400 1.125rem/1.45 Source, BodyFallback, system-ui, sans-serif;
         font-synthesis: none;
     }
     body, h1, h2, p, dl, dd, figure { margin: 0 }
@@ -278,6 +290,10 @@
         .figures { gap: 1.4rem }
         .description, .section > :last-child { font-size: 1.0625rem }
         summary small { text-align: right }
+    }
+
+    @media (max-width: 27rem) {
+        .copy:lang(en) p { min-height: 3lh }
     }
 
     @media (max-width: 47rem) {
