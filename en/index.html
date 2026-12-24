@@ -1,149 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Cz/dfbw4fjK5UGoeMl5yIvG50ase1xv9NntkKVVGg7w='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed H. | Portfolio</title>
-<meta name="description" content="Portfolio of Mohamed H., computer science student: Linux administration, cryptanalysis, simulation and Java.">
-<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161C24" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mohamed H. | Portfolio">
-<meta property="og:description" content="Portfolio of Mohamed H., computer science student: Linux administration, cryptanalysis, simulation and Java.">
-<meta property="og:url" content="https://mh-al0.github.io/en/">
-<link rel="alternate" hreflang="fr" href="https://mh-al0.github.io/">
-<link rel="alternate" hreflang="en" href="https://mh-al0.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://mh-al0.github.io/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css">
-<script>
-(function () {
-    var root = document.documentElement;
-    var dark = matchMedia('(prefers-color-scheme: dark)');
-    var calm = matchMedia('(prefers-reduced-motion: reduce)');
-    try { var saved = localStorage.getItem('theme'); } catch (e) {}
-    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-    function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches; }
-    function sync() {
-        var button = document.querySelector('[data-js="theme-toggle"]');
-        if (button) { button.setAttribute('aria-pressed', isDark()); button.hidden = false; }
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Nu5+DyMRZxHfH/BzBcZpQPA00XYEC2J0CZJSzy8Uubo='; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Mohamed H. | Computer science and simulation</title>
+    <meta name="description" content="My Python simulations of rocket flight and heat transfer, plus projects using Linux, Java and Tizen.">
+    <meta name="theme-color" content="#191a1c">
+    <link rel="canonical" href="https://mh-al0.github.io/en/">
+    <link rel="alternate" hreflang="fr" href="https://mh-al0.github.io/">
+    <link rel="alternate" hreflang="en" href="https://mh-al0.github.io/en/">
+    <link rel="alternate" hreflang="x-default" href="https://mh-al0.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:title" content="Mohamed H. | Computer science and simulation">
+    <meta property="og:description" content="My Python simulations of rocket flight and heat transfer, plus projects using Linux, Java and Tizen.">
+    <meta property="og:url" content="https://mh-al0.github.io/en/">
+    <meta property="og:image" content="https://mh-al0.github.io/assets/apogee-en.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mohamed H. and a flight path from his Python simulator">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mohamed H. | Computer science and simulation">
+    <meta name="twitter:description" content="My Python simulations of rocket flight and heat transfer, plus projects using Linux, Java and Tizen.">
+    <meta name="twitter:image" content="https://mh-al0.github.io/assets/apogee-en.png">
+    <meta name="twitter:image:alt" content="Mohamed H. and a flight path from his Python simulator">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script>
+(() => {
+    const Root123 = document.documentElement
+    const Key123 = 'theme'
+    const Scheme123 = window.matchMedia?.('(prefers-color-scheme: light)')
+    const Modes123 = ['light', 'dark', 'system']
+    const Color123 = document.querySelector('meta[name="theme-color"]')
+
+    function ReadTheme123() {
+        try {
+            return localStorage.getItem(Key123)
+        } catch {
+            return null
+        }
     }
-    function flip() {
-        root.dataset.theme = isDark() ? 'light' : 'dark';
-        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-        sync();
+
+    function ApplyTheme123(Value123) {
+        const Mode123 = Modes123.includes(Value123) ? Value123 : 'dark'
+        const Light123 = Mode123 === 'light' || (Mode123 === 'system' && Scheme123?.matches)
+        Root123.dataset.theme = Light123 ? 'light' : 'dark'
+        if (Color123) Color123.content = Light123 ? '#f4f3ef' : '#191a1c'
+        return Mode123
     }
-    document.addEventListener('click', function (event) {
-        if (!event.target.closest('[data-js="theme-toggle"]')) return;
-        if (document.startViewTransition && !calm.matches) document.startViewTransition(flip);
-        else flip();
-    });
-    document.addEventListener('DOMContentLoaded', sync);
-    dark.addEventListener('change', sync);
-})();
+
+    const Initial123 = ApplyTheme123(ReadTheme123())
+
+    function SetupTheme123() {
+        const Select123 = document.getElementById('theme')
+        if (!Select123) return
+        Select123.value = Initial123
+        Select123.parentElement.hidden = false
+        Select123.addEventListener('change', () => {
+            const Mode123 = ApplyTheme123(Select123.value)
+            try {
+                localStorage.setItem(Key123, Mode123)
+            } catch {
+                const Notice123 = document.getElementById('theme-notice')
+                if (Notice123) Notice123.hidden = false
+            }
+        })
+        Scheme123?.addEventListener?.('change', () => ApplyTheme123(Select123.value))
+        window.addEventListener('storage', Event123 => {
+            if (Event123.key === Key123 || Event123.key === null) {
+                Select123.value = ApplyTheme123(Event123.newValue)
+            }
+        })
+        window.addEventListener('pageshow', Event123 => {
+            if (Event123.persisted) Select123.value = ApplyTheme123(ReadTheme123() ?? Select123.value)
+        })
+    }
+
+    function SetupMenu123() {
+        const Toggle123 = document.getElementById('menu')
+        const Nav123 = document.getElementById('navigation')
+        if (!Toggle123 || !Nav123) return
+        const Close123 = () => Toggle123.setAttribute('aria-expanded', 'false')
+        Toggle123.hidden = false
+        Toggle123.addEventListener('click', Event123 => {
+            const Opening123 = Toggle123.getAttribute('aria-expanded') !== 'true'
+            Toggle123.setAttribute('aria-expanded', String(Opening123))
+            if (Opening123 && !Event123.detail) Nav123.querySelector('a')?.focus()
+        })
+        Nav123.addEventListener('keydown', Event123 => {
+            if (Toggle123.getAttribute('aria-expanded') !== 'true') return
+            if (!['ArrowDown', 'ArrowUp'].includes(Event123.key)) return
+            Event123.preventDefault()
+            const Links123 = Array.from(Nav123.querySelectorAll('a'))
+            const Next123 = Links123.indexOf(Event123.target) + (Event123.key === 'ArrowDown' ? 1 : -1)
+            Links123[Next123]?.focus()
+        })
+        document.addEventListener('keydown', Event123 => {
+            if (Event123.key !== 'Escape' || Toggle123.getAttribute('aria-expanded') !== 'true') return
+            Close123()
+            Toggle123.focus()
+        })
+        document.addEventListener('click', Event123 => {
+            if (!Toggle123.contains(Event123.target)) Close123()
+        })
+        document.addEventListener('focusin', Event123 => {
+            if (!Nav123.contains(Event123.target) && Event123.target !== Toggle123) Close123()
+        })
+    }
+
+    function SetupProjects123() {
+        const Toggle123 = document.getElementById('all-projects')
+        const Archive123 = document.getElementById('archive')
+        if (!Toggle123 || !Archive123) return
+        function ShowArchive123(Expanded123) {
+            Archive123.hidden = !Expanded123
+            Toggle123.setAttribute('aria-expanded', String(Expanded123))
+            Toggle123.textContent = Expanded123 ? Toggle123.dataset.less : Toggle123.dataset.more
+        }
+        Toggle123.hidden = false
+        ShowArchive123(false)
+        Toggle123.addEventListener('click', () => {
+            ShowArchive123(Archive123.hidden)
+            if (!Archive123.hidden) Archive123.querySelector('summary')?.focus()
+        })
+        function RevealProject123() {
+            const Project123 = document.getElementById(location.hash.slice(1))
+            if (!Project123?.matches('details.entry, #archive')) return
+            if (Archive123.contains(Project123)) ShowArchive123(true)
+            if (Project123.matches('details')) Project123.open = true
+            Project123.querySelector('summary')?.focus({ preventScroll: true })
+            Project123.scrollIntoView()
+        }
+        window.addEventListener('hashchange', RevealProject123)
+        RevealProject123()
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        SetupMenu123()
+        SetupProjects123()
+        SetupTheme123()
+    })
+})()
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-    <div class="header-inner wrap">
-        <a class="logo" href="./">M<span class="dot">.</span>H</a>
-        <nav aria-label="Main">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="tools">
-            <a class="control" href="../" hreflang="fr" lang="fr">Français</a>
-            <button class="control" type="button" data-js="theme-toggle" aria-pressed="false" hidden>Dark theme</button>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+    <a class="brand" href="/en/">
+        <svg width="53" height="36" viewBox="0 0 53 36" aria-hidden="true"><path d="M1.0,31.3 8.7,25.5 17.2,18.7 27.0,10.4 31.8,6.1 33.7,4.6 35.5,3.6 37.1,2.9 38.6,2.6 40.0,2.5 41.1,2.7 42.2,3.1 43.2,3.7 44.4,4.5 45.7,5.9 46.7,7.3 47.8,9.5 49.2,13.6 50.1,18.5 50.7,24.7 51.0,31.3M1.0,31.3 7.5,26.3 14.6,20.3 22.7,13.0 26.6,9.2 28.2,8.0 29.7,7.0 31.2,6.5 32.7,6.2 34.0,6.1 35.2,6.3 36.3,6.6 37.5,7.1 38.9,7.9 40.5,9.1 41.8,10.3 43.3,12.2 45.5,15.8 47.4,20.1 49.3,25.5 51.0,31.3M1.0,31.3 6.3,27.0 12.0,21.9 18.3,15.6 21.4,12.4 22.7,11.3 24.0,10.5 25.3,10.0 26.8,9.8 28.1,9.7 29.3,9.9 30.5,10.2 31.8,10.6 33.3,11.2 35.2,12.3 36.8,13.3 38.8,15.0 41.8,18.0 44.8,21.7 48.0,26.3 51.0,31.3M1.0,31.3 5.1,27.7 9.4,23.5 14.0,18.2 16.2,15.5 17.2,14.6 18.3,14.0 19.5,13.6 20.8,13.3 22.2,13.3 23.4,13.5 24.7,13.7 26.1,14.0 27.8,14.6 30.0,15.4 31.9,16.3 34.3,17.7 38.2,20.2 42.1,23.3 46.6,27.2 51.0,31.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        MH-Al0
+    </a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false" type="button" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+        <a href="/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+        <label class="theme" hidden>
+            <select id="theme" aria-label="Theme">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="system">System</option>
+            </select>
+        </label>
     </div>
+    <p id="theme-notice" role="status" hidden>This browser cannot save the theme.</p>
 </header>
-<main id="main" tabindex="-1">
-    <section class="hero wrap">
-        <h1>Mohamed H<span class="dot">.</span></h1>
-        <p class="tagline">Developer &amp; Systems Explorer</p>
+<main class="wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="name">
+        <div class="copy">
+            <h1 id="name">Mohamed H.</h1>
+            <p>I study computer science. This trajectory comes from a flight simulator I wrote in Python.</p>
+            <a class="link external" href="https://github.com/MH-Al0">My GitHub<span aria-hidden="true" class="arrow"></span></a>
+        </div>
+        <figure id="flight">
+            <div class="plot">
+                <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Simulated altitude against ground distance. Markers show elapsed time since launch.">
+                    <path d="M0.00,1000.00 19.94,975.00 44.47,943.69 70.26,910.33 97.11,875.19 125.43,837.70 153.95,799.53 182.57,760.84 211.33,721.54 239.89,682.12 267.95,642.98 295.93,603.57 324.16,563.38 357.45,515.46 390.23,467.68 423.15,419.08 455.49,370.72 487.82,321.75 519.45,273.20 550.99,224.17 581.62,175.92 596.49,152.78 603.45,142.27 610.17,132.33 616.68,122.92 623.50,113.30 630.11,104.23 636.53,95.67 642.76,87.61 648.83,80.01 654.75,72.85 660.97,65.61 666.62,59.30 672.57,52.94 677.98,47.41 683.69,41.85 689.31,36.68 694.82,31.90 700.25,27.48 705.60,23.42 710.88,19.71 716.09,16.34 721.24,13.31 726.70,10.41 731.75,8.04 737.12,5.84 742.08,4.12 747.37,2.61 752.28,1.51 757.51,0.66 762.72,0.16 767.79,0.00 771.71,0.10 775.49,0.38 779.26,0.84 783.02,1.48 786.77,2.30 790.50,3.29 794.21,4.47 797.91,5.82 801.58,7.35 805.23,9.05 808.86,10.91 812.47,12.95 816.04,15.16 819.59,17.52 823.11,20.05 826.91,22.99 830.35,25.85 834.08,29.14 837.45,32.31 841.09,35.94 844.38,39.41 847.93,43.36 851.14,47.12 854.60,51.37 861.07,59.95 864.38,64.63 867.63,69.46 873.97,79.52 880.04,89.98 883.56,96.46 887.20,103.47 890.74,110.64 894.21,117.98 897.58,125.47 901.09,133.62 904.29,141.40 907.61,149.85 910.84,158.44 913.98,167.16 917.02,176.00 919.97,184.96 922.84,194.04 925.79,203.79 931.24,223.04 936.49,243.25 941.54,264.41 946.37,286.51 950.96,309.51 955.21,332.77 959.35,357.53 963.24,383.14 966.90,409.59 970.24,436.19 973.44,464.24 976.42,493.07 979.24,523.33 981.83,554.34 984.26,586.75 986.53,620.57 988.62,655.77 990.52,691.70 992.28,729.67 993.91,769.67 995.38,811.04 996.71,854.44 997.93,900.53 999.02,948.65 1000.00,1000.00" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <span class="point at-20"><span>20 s<span class="sr-only">, altitude 2.03 km, ground distance 0.33 km.</span></span></span>
+                <span class="point at-40"><span>40 s<span class="sr-only">, altitude 7.10 km, ground distance 1.12 km.</span></span></span>
+                <span class="point at-60"><span>60 s<span class="sr-only">, altitude 13.40 km, ground distance 2.00 km.</span></span></span>
+                <span class="point peak"><span><strong>Apogee</strong>16.26 km · 81.8 s</span></span>
+                <span class="point at-100"><span>100 s<span class="sr-only">, altitude 14.80 km, ground distance 3.03 km.</span></span></span>
+            </div>
+            <div class="axis">
+                <span>0 km</span>
+                <span class="wide">Ground distance · Horizontal scale 11× the vertical scale</span>
+                <span class="narrow">Ground distance · axis stretched 7×</span>
+                <span>3.44 km</span>
+            </div>
+            <figcaption>
+                <a class="project external" href="https://github.com/MH-Al0/rocket-trajectory-sim">Rocket Trajectory Simulator<span aria-hidden="true" class="arrow"></span></a>
+                <span class="figures">
+                    <span>Initial angle 85°</span>
+                    <span>Flight time 172 s</span>
+                </span>
+            </figcaption>
+        </figure>
     </section>
-
-    <section class="section wrap" id="about">
-        <h2>About</h2>
-        <p>Computer science student specializing in system administration and technical innovation. I work with scientific rigor and look for creative software solutions.</p>
+    <section id="projects" aria-labelledby="project-title">
+        <div class="bar">
+            <h2 id="project-title">Other projects</h2>
+            <button type="button" id="all-projects" hidden aria-controls="archive" aria-expanded="false" data-more="View all" data-less="Show less">View all</button>
+        </div>
+        <div class="rows">
+            <details class="entry" id="nuclear">
+                <summary>
+                    <span class="name">NuclearSimPy</span>
+                    <span class="description">I simulate heat transfer on a grid of 40 × 40 cells.</span>
+                    <small>Python, NumPy, Pygame</small>
+                </summary>
+                <div class="notes">
+                    <p>I use this teaching model to see how heat spreads as I move the control rods. NumPy handles the cells and Pygame draws the grid. The numerical methods come from public sources. This prototype is unsuitable for engineering design.</p>
+                    <div class="links"><a class="link external" href="https://github.com/MH-Al0/NuclearSimPy">Source code<span aria-hidden="true" class="arrow"></span></a></div>
+                </div>
+            </details>
+            <details class="entry" id="lite">
+                <summary>
+                    <span class="name">TizenTube Lite</span>
+                    <span class="description">I simplified the visual effects on TizenTube thumbnails for a Samsung TV.</span>
+                    <small>JavaScript, CSS</small>
+                </summary>
+                <div class="notes">
+                    <p>I wanted a lighter browsing interface on the TV while keeping the existing player. This experimental TizenBrew module injects a stylesheet that cuts back on filters and transitions. I also wrote the assembly script. Playback comes from TizenTube <code>1.15.2</code> by Reis Can and contributors. The module ships under <code>GPL-3.0-only</code>.</p>
+                    <div class="links"><a class="link external" href="https://github.com/MH-Al0/tizentube-lite">Source code<span aria-hidden="true" class="arrow"></span></a> <a class="link external" href="https://github.com/reisxd/TizenTube">Upstream project<span aria-hidden="true" class="arrow"></span></a></div>
+                </div>
+            </details>
+            <div id="archive">
+                <details class="entry" id="hammerban">
+                    <summary>
+                        <span class="name">HammerBan</span>
+                        <span class="description">A temporary timeout after an in-game death.</span>
+                        <small>Java, Fabric</small>
+                    </summary>
+                    <div class="notes">
+                        <p>The mod distinguishes causes of death and adjusts the timeout. Modrinth lists releases and compatible game versions.</p>
+                        <div class="links"><a class="link external" href="https://modrinth.com/mod/hammerban">Modrinth<span aria-hidden="true" class="arrow"></span></a></div>
+                    </div>
+                </details>
+                <details class="entry" id="wardenheart">
+                    <summary>
+                        <span class="name">WardenHeart</span>
+                        <span class="description">Configurable rewards for a Minecraft server.</span>
+                        <small>Java, Paper, YAML</small>
+                    </summary>
+                    <div class="notes">
+                        <p>The plugin responds to server events. A YAML file lets the server operator change rewards without recompiling the plugin.</p>
+                        <div class="links"><a class="link external" href="https://github.com/MH-Al0/WardenHeart">Source code<span aria-hidden="true" class="arrow"></span></a></div>
+                    </div>
+                </details>
+                <details class="entry" id="challenge">
+                    <summary>
+                        <span class="name">Community challenge</span>
+                        <span class="description">A cryptography challenge that overturned my initial assumption.</span>
+                        <small>Python</small>
+                    </summary>
+                    <div class="notes">
+                        <p>I thought the challenge message used XOR. That turned out to be wrong. It taught me to check my assumptions before spending time optimizing a program.</p>
+                    </div>
+                </details>
+                <details class="entry" id="server">
+                    <summary>
+                        <span class="name">Home server</span>
+                        <span class="description">A second life for a computer from 2011.</span>
+                        <small>Arch Linux</small>
+                    </summary>
+                    <div class="notes">
+                        <p>I repurposed this computer to host my own services on Arch Linux. The available memory and processing power guide my software choices.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
     </section>
-
-    <section class="section wrap" id="projects">
-        <h2>Projects</h2>
-        <ol class="timeline">
-            <li class="entry">
-                <time datetime="2025-12">Dec 2025</time>
-                <div>
-                    <h3><a href="https://github.com/MH-Al0/WardenHeart">WardenHeart</a></h3>
-                    <p>Java server module for dynamic rewards with real-time event handling and YAML config.</p>
-                    <p class="tags">Java, Minecraft (Paper)</p>
-                </div>
-            </li>
-            <li class="entry">
-                <time datetime="2025-10">Oct 2025</time>
-                <div>
-                    <h3><a href="https://github.com/MH-Al0/rocket-trajectory-sim">Rocket Sim</a></h3>
-                    <p>Trajectory simulator based on NumPy/SciPy incorporating atmospheric drag and variable thrust.</p>
-                    <p class="tags">Physics, Python</p>
-                </div>
-            </li>
-            <li class="entry">
-                <time datetime="2025-09">Sep 2025</time>
-                <div>
-                    <h3><a href="https://github.com/Ayoo-23/xor-bruteforcer">XOR Brute-Forcer</a></h3>
-                    <p>Cryptanalysis tool using beam search and frequency scoring to break XOR ciphers.</p>
-                    <p class="tags">Python, Cryptography</p>
-                </div>
-            </li>
-            <li class="entry">
-                <time datetime="2024">2024</time>
-                <div>
-                    <h3>Home Server</h3>
-                    <p>Migration of 2011 hardware to an Arch Linux architecture optimized for self-hosting.</p>
-                    <p class="tags">Linux, Networking</p>
-                </div>
-                <li class="entry">
-    <time datetime="2025-02">Feb 2025</time>
-    <div>
-        <h3><a href="https://modrinth.com/mod/hammerban">HammerBan</a></h3>
-        <p>Fabric mod that bans players based on their deaths (PvP, hostile mobs, natural causes), with a ban length that grows quadratically up to 48 hours.</p>
-        <p class="tags">Java, Minecraft (Fabric)</p>
-    </div>
-</li>
-<li class="entry">
-    <time datetime="2026-MM">Feb 2026</time>
-    <div>
-        <h3><a href="https://github.com/MH-Al0/NuclearSimPy">NuclearSimPy</a></h3>
-        <p>2D nuclear thermal hydraulics simulator: conduction, buoyancy-driven convection, control rods and phase change on a grid.</p>
-        <p class="tags">Python, Pygame</p>
-    </div>
-</li>
-            </li>
-        </ol>
+    <section class="section" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl>
+            <dt>Scientific computing</dt>
+            <dd>To plot the <a href="#flight">rocket flight</a>, I separated the physical model from the trajectory calculation. SciPy’s <code>solve_ivp</code> integrates the equations until the rocket returns to the ground. This teaching model assumes constant air density.</dd>
+            <dt>Interfaces</dt>
+            <dd>From drawing a grid in <a href="#nuclear">NuclearSimPy</a> to styling thumbnails in <a href="#lite">TizenTube Lite</a>.</dd>
+            <dt>Java</dt>
+            <dd>Event handling with <a href="#hammerban">Fabric</a> and <a href="#wardenheart">Paper</a>.</dd>
+            <dt>Linux</dt>
+            <dd>Administration and self-hosting on <a href="#server">my home server</a>.</dd>
+        </dl>
     </section>
-
-    <section class="section wrap" id="skills">
-        <h2>Skills</h2>
-        <ul class="skills">
-            <li>Python, JS, Java</li>
-            <li>Linux administration</li>
-            <li>Problem solving</li>
-        </ul>
-        <p>Languages: French, English, Arabic</p>
+    <section class="section" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div>
+            <p>I’m Mohamed, a computer science student. I like finding out what I can still run on older hardware, starting with my computer from 2011. I also explore algorithms and cryptanalysis through <a href="#challenge">community challenges</a>.</p>
+            <p>I speak French, English and Arabic.</p>
+        </div>
     </section>
 </main>
-<footer class="section wrap" id="contact">
-    <h2>Contact</h2>
-    <div class="contact-block">
-        <p class="lead">Ready to collaborate?</p>
-        <p class="contact-links"><a href="mailto:MohamedH.Pro@mail.com">MohamedH.Pro@mail.com</a> <a href="https://github.com/MH-Al0">GitHub</a></p>
-        <p class="quote">"Knowledge is of no value unless you put it into practice."</p>
+<footer class="wrap section" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <div>
+        <div class="links">
+            <a class="link" href="mailto:MohamedH.Pro@mail.com">MohamedH.Pro@mail.com</a>
+            <a class="link external" href="https://github.com/MH-Al0">GitHub<span aria-hidden="true" class="arrow"></span></a>
+        </div>
+        <p class="quote">“Knowledge is of no value unless you put it into practice.”</p>
     </div>
 </footer>
 </body>
