@@ -36,6 +36,10 @@ function CheckChart123() {
 
 function CheckPage123(File123, Lang123) {
     const Html123 = Text123(File123)
+    for (const Asset123 of ['style.css', 'favicon.svg']) {
+        const Version123 = CreateHash123('sha256').update(Text123(Asset123)).digest('hex').slice(0, 12)
+        Assert123.ok(Html123.includes(`href="/${Asset123}?v=${Version123}"`), `Stale ${Asset123} in ${File123}`)
+    }
     const Ids123 = [...Html123.matchAll(/\sid="([^"]+)"/g)].map(Match123 => Match123[1])
     Assert123.equal(new Set(Ids123).size, Ids123.length, 'Duplicate ID')
     for (const [, Target123] of Html123.matchAll(/(?:href="#|aria-controls="|aria-labelledby=")([^"]+)"/g)) {

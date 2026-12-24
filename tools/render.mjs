@@ -5,6 +5,8 @@ const Root123 = new URL('../', import.meta.url)
 const ReadText123 = Path123 => Read123(new URL(Path123, Root123), 'utf8').replaceAll('\r\n', '\n')
 const Script123 = '\n' + ReadText123('script.js').trim() + '\n'
 const Hash123 = CreateHash123('sha256').update(Script123).digest('base64')
+const Version123 = Content123 => CreateHash123('sha256').update(Content123).digest('hex').slice(0, 12)
+const StyleVersion123 = Version123(ReadText123('style.css'))
 const Site123 = 'https://mh-al0.github.io/'
 const Profile123 = 'https://github.com/MH-Al0'
 const Flight123 = JSON.parse(ReadText123('tools/flight.json'))
@@ -155,10 +157,10 @@ function Render123(Lang123) {
     <meta name="twitter:description" content="${Description123}">
     <meta name="twitter:image" content="${Preview123}">
     <meta name="twitter:image:alt" content="${Alt123}">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg?v=${Version123(Icon123)}" type="image/svg+xml">
     <link rel="preload" href="/assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=${StyleVersion123}">
     <script>${Script123}</script>
 </head>
 <body>
@@ -271,10 +273,12 @@ function Save123(Path123, Content123) {
     if (ReadText123(Path123) !== Content123) throw new Error(`Regenerate ${Path123} with node tools/render.mjs`)
 }
 
-Save123('index.html', Render123('fr'))
-Save123('en/index.html', Render123('en'))
-Save123('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -12 61 61" color="#eeefed">
+const Icon123 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -12 61 61" color="#eeefed">
     <rect x="-4" y="-12" width="61" height="61" fill="#191a1c"/>
     ${Mark123()}
 </svg>
-`)
+`
+
+Save123('favicon.svg', Icon123)
+Save123('index.html', Render123('fr'))
+Save123('en/index.html', Render123('en'))

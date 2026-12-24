@@ -18,7 +18,7 @@ node tools/check.mjs
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [French](http://127.0.0.1:8000/) and [English](http://127.0.0.1:8000/en/). The generator puts the same small script in both heads and calculates its SHA-256 CSP hash from the emitted text. Commit the regenerated pages and favicon with any source change. The checks cover matching IDs, fragment targets, script integrity, social card dimensions and chart geometry.
+Open [French](http://127.0.0.1:8000/) and [English](http://127.0.0.1:8000/en/). The generator puts the same small script in both heads and calculates its SHA-256 CSP hash from the emitted text. It versions the stylesheet and favicon URLs by content so returning visitors get the matching assets. Regenerate and commit both pages after CSS changes too. The checks cover asset versions, matching IDs, fragment targets, script integrity, social card dimensions and chart geometry.
 
 ## Layout and controls
 
